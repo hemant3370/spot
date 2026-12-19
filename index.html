@@ -1,6 +1,76 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline picture puzzles · Spot the Difference</title><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
-<header><a class="brand" href="./"><img src="icon.png" alt="">Spot the Difference</a><nav><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></nav></header>
-<main><small>Hidden Reef &nbsp; / &nbsp; Easy</small><h1>Find three differences</h1>
-<div class="pair"><img src="original.png" alt="Original reef with a turtle, fish and a starfish"><img src="altered.png" alt="The same reef with three changes"></div>
-<details><summary>Reveal the answers</summary><p>The turtle changed color, the purple fish turned around and the starfish disappeared.</p></details>
-<h2>Take a closer look</h2><p>Play Spot the Diffs Game on iPhone and iPad, or Spot the Difference on Android. Swipe through 30 illustrated scenes and pick a challenge. Find three changes on Easy, five on Medium or seven on Hard. Tap either picture to mark a match.</p><p>Play offline, with no ads or account. <a href="support.html">Learn how to play</a></p></main><footer>Hemant Georgian · Spot the Difference<a href="./">Home</a></footer></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Play Spot the Difference</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="game.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Zm1 4h4M9 8q0-2 2-3"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.5"/><path d="M10 2h4m-2 0v3m0 5v4l3 1m3-8 2-2"/></symbol>
+</svg>
+<header><nav>
+  <a class="brand" href="./">
+    <svg viewBox="0 0 54 54" aria-hidden="true">
+      <rect x="29" y="33" width="12" height="25" rx="6" transform="rotate(-44 35 33)" fill="#ffb43d" stroke-width="3.5"/>
+      <circle cx="21" cy="21" r="18" fill="#49cebc" stroke-width="3.5"/>
+      <circle cx="21" cy="21" r="12" fill="#e6fffb"/>
+      <path d="M14 20q1-5 6-6" stroke="#53bdae" stroke-width="3"/>
+      <path d="M45 2q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8" fill="#ffd348" stroke-width="2"/>
+    </svg>
+    Spot the Difference
+  </a>
+  <a href="about/">About</a>
+  <button id="help" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2q-2 1-2 3m0 3v.1"/></svg><span>How to play</span></button>
+  <button id="sound" class="round" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path class="on" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+</nav></header>
+<main>
+  <section class="heading">
+    <div><small id="number"></small><h1 id="title"></h1></div>
+    <button class="round back" id="prev" aria-label="Previous scene"><svg><use href="#arrow"/></svg></button>
+    <button class="round" id="next" aria-label="Next scene"><svg><use href="#arrow"/></svg></button>
+    <div id="difficulty" role="group" aria-label="Difficulty">
+      <button data-level="easy">Easy</button>
+      <button data-level="medium">Medium</button>
+      <button data-level="hard">Hard</button>
+    </div>
+  </section>
+  <div class="pictures">
+    <button aria-label="Original picture"><img alt="" draggable="false"></button>
+    <button aria-label="Changed picture"><img alt="" draggable="false"></button>
+  </div>
+  <section class="controls">
+    <div class="progress"><span id="found" aria-live="polite"></span><div id="dots"></div></div>
+    <div class="stat"><svg><use href="#clock"/></svg><span id="time"></span></div>
+    <div class="stat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg><span id="misses"></span></div>
+    <button id="hint" class="primary"><svg><use href="#bulb"/></svg>Hint <b id="count"></b></button>
+    <button id="restart" class="round" aria-label="Restart puzzle" title="Restart puzzle"><svg><use href="#reset"/></svg></button>
+  </section>
+  <section class="library">
+    <h2>Choose a scene</h2>
+    <button class="round back" id="left" aria-label="Scroll scenes left"><svg><use href="#arrow"/></svg></button>
+    <button class="round" id="right" aria-label="Scroll scenes right"><svg><use href="#arrow"/></svg></button>
+    <div id="gallery"></div>
+  </section>
+</main>
+<footer><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></footer>
+<dialog id="guide">
+  <h2>How to play</h2>
+  <p>Compare the pictures. Tap a difference in either one to circle it in both. Find 3 on Easy, 5 on Medium or 7 on Hard.</p>
+  <p>Each hint reveals one difference. You get two per round. The clock starts on your first move. Take your time, there's no time limit.</p>
+  <p>Using a keyboard? Tab to a picture, move with the arrow keys and press Enter to mark a spot.</p>
+  <form method="dialog"><button class="primary">Got it</button></form>
+</dialog>
+<dialog id="win">
+  <h2>Scene complete!</h2><p id="summary"></p>
+  <button class="primary" id="advance">Next scene <svg><use href="#arrow"/></svg></button>
+  <form method="dialog"><button>View answers</button></form>
+</dialog>
+</body>
+</html>
