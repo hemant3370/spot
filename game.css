@@ -104,3 +104,8 @@ dialog button{margin:18px auto 0}
   .controls{padding:9px}
   .stat svg{display:none}
 }
+@media(max-width:380px){
+  nav{font-size:13px;gap:6px}
+  .brand{font-size:15px}
+  .brand svg{width:26px}
+}
